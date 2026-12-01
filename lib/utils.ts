@@ -1,4 +1,5 @@
 import { Hole, Round, ScoringStats } from "./types";
+import { isGreenInRegulation } from "./scoring";
 
 // Helper function to create a new round
 // Initialize all holes, but with a isComplete, updated once user goes to next hole. This is for the running scoreboard
@@ -95,11 +96,6 @@ export function calculateHandicap(rounds: Round[]): number | null {
 
 function hasScoringData(hole: Hole): hole is Hole & Required<Pick<Hole, "putts" | "score" | "parValue">> {
     return hole.putts !== undefined && hole.score !== undefined && hole.parValue !== undefined;
-}
-
-function isGreenInRegulation(hole: Hole & Required<Pick<Hole, "putts" | "score" | "parValue">>) {
-    // A GIR leaves at most two putts to make par.
-    return hole.score - hole.putts <= hole.parValue - 2;
 }
 
 function toPercentage(numerator: number, denominator: number): number | null {

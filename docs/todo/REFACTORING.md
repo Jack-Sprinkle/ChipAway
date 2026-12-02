@@ -94,8 +94,8 @@
 
 ## 9. Establish automated coverage
 
-- [ ] Add Vitest, React Testing Library, `user-event`, `jest-dom`, fake IndexedDB, and a test setup/config with the `@/` alias.
-- [ ] Add `test`, `test:watch`, and `typecheck` scripts.
+- [x] Add Vitest and the initial scoring-rule test baseline, with `test`, `test:watch`, and `typecheck` scripts.
+- [ ] Add React Testing Library, `user-event`, `jest-dom`, `jsdom`, fake IndexedDB, and the setup needed for component and storage tests.
 - [ ] Test pure round totals, GIR/scrambling/fairway calculations, performance thresholds, handicap rules, and dependent-field clearing.
 - [ ] Test round create/read/update/delete, atomic hole updates, missing-round errors, invalid hole indexes, and yardage-book transactions.
 - [ ] Test `RoundContext` updates immutably, marks completion correctly, rejects stale/out-of-order saves, and preserves unsaved state after failures.

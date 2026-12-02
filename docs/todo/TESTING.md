@@ -9,15 +9,16 @@
 
 ## 1. Set up the test stack
 
-- [ ] Add Vitest as the unit/component test runner.
+- [x] Add Vitest as the unit-test runner. The current baseline is `lib/scoring.test.ts`.
 - [ ] Add React Testing Library, `user-event`, `jest-dom`, and `jsdom` for accessible component behavior tests.
 - [ ] Add a Vitest config with the `@/` path alias and a test setup file for DOM matchers.
-- [ ] Add `test` and `test:watch` package scripts; add `typecheck` if useful for local and CI consistency.
+- [x] Add `test`, `test:watch`, and `typecheck` package scripts.
 - [ ] Add coverage reporting after the initial suite exists; do not set arbitrary coverage thresholds before a baseline.
 - [ ] Keep build output, generated files, and end-to-end tests out of the unit-test run.
 
 ## 2. Test pure round and scoring logic
 
+- [x] Cover integer-input validation, required hole fields, par-4 GIR and missed-GIR behavior, dependent-field clearing, and running totals for completed holes.
 - [ ] Test `createRound` creates 18 numbered, incomplete holes and preserves course metadata.
 - [ ] Test round totals for complete and partially scored front/back nines.
 - [ ] Test GIR boundaries for par 3, 4, and 5 holes using score minus putts.
@@ -66,11 +67,12 @@
 - [ ] Prefer assertions on rendered behavior, calculated values, and persisted records over snapshots or CSS implementation details.
 - [ ] Document any browser-only or manual validation that cannot yet be reliably automated.
 
+The current automated baseline is intentionally small. Checked items describe existing coverage; unchecked items remain planned work.
+
 ## Recommended order
 
-1. Add Vitest and test pure utilities.
-2. Extract shared scoring rules and add boundary tests.
-3. Add isolated IndexedDB tests with `fake-indexeddb`.
-4. Extract and test the scoring form and yardage-note editor.
-5. Add Playwright tests for round recovery, yardage reuse, and offline play.
-6. Run the appropriate checks locally and in CI.
+1. Expand pure-rule coverage for round creation, score totals, statistics, and confirmed handicap rules.
+2. Add isolated IndexedDB tests with `fake-indexeddb`.
+3. Add component-test tooling and cover the scoring form and yardage-note editor.
+4. Add Playwright tests for round recovery, yardage reuse, and offline play.
+5. Add CI checks and run the complete verification set before sharing changes.

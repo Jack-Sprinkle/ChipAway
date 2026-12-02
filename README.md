@@ -2,7 +2,7 @@
 
 Chip Away Golf is a lightweight golf scorekeeper and journal built with Next.js, React, TypeScript, and Tailwind CSS.
 
-The app is designed for golfers who want a simple, privacy-focused way to track rounds and practice. It does not require an account, collect location data, or send golf data to a cloud service. All round and practice data is stored locally on the user's device.
+The app is designed for golfers who want a simple, privacy-focused way to track rounds and practice. It does not require an account, collect location data, or send golf data to a cloud service. Round, practice, and yardage-book data is stored locally on the user's device.
 
 ## Current Status
 
@@ -23,7 +23,7 @@ ChipAway is an in-progress personal project built around a local-first, offline-
 - Track par, score, putts, tee club, fairway outcome, GIR miss direction, and penalties
 - Move forward and backward through all 18 holes
 - View running score and score relative to par during a round
-- Automatically save in-progress rounds to IndexedDB
+- Save round progress to IndexedDB when moving between holes and completing a round
 - Resume an unfinished round from the saved rounds page
 - Complete a round and mark it as finished
 - Review completed rounds with front-nine and back-nine scorecards
@@ -118,9 +118,19 @@ npm run dev
 npm run build
 npm run start
 npm run lint
+npm test
+npm run test:watch
+npm run typecheck
 ```
+
+## Project docs
+
+- [Architecture overview](./docs/ARCHITECTURE.md)
+- [Brand guide](./docs/BRAND.md)
+- [Product vision](./docs/VISION.md)
+- [Testing roadmap](./docs/todo/TESTING.md)
 
 ## Notes
 
-- Round and practice data are device- and browser-specific.
-- Clearing browser storage or using another browser will not transfer existing local data.
+- Round, practice, and yardage-book data is stored in this browser's IndexedDB. It is not synced or backed up, and clearing browser storage can remove it.
+- The site uses Vercel Analytics and Speed Insights; newsletter signups are handled by Buttondown. See the site's Privacy Policy at `/privacy-policy` for details.

@@ -178,7 +178,7 @@ export default function ScoringPage({ params }: { params: Promise<{ id: string }
     };
 
     return (
-        <main className="min-h-screen bg-white py-12 px-6">
+        <main className="min-h-screen bg-white px-6 pt-12 pb-48">
             <div className="max-w-md mx-auto">
                 <div className="mb-8 flex justify-between text-sm">
                     <button onClick={() => router.push("/")} className="text-fairway-green hover:text-vibrant-green font-medium transition-colors">
@@ -194,14 +194,32 @@ export default function ScoringPage({ params }: { params: Promise<{ id: string }
                 <div className="mb-8 text-center">
                     <p className="text-text-dark mb-1">{currentRound.courseName}</p>
                     <h1 className="text-4xl font-bold text-fairway-green mb-2">Hole {currentHoleNum}</h1>
-                    <p className="text-text-dark text-sm">{currentHoleNum} of 18</p>
+                    <p className="text-sm text-text-dark">Hole {currentHoleNum} of 18</p>
+                    <div
+                        role="progressbar"
+                        aria-label="Current hole"
+                        aria-valuemin={1}
+                        aria-valuemax={18}
+                        aria-valuenow={currentHoleNum}
+                        aria-valuetext={`Hole ${currentHoleNum} of 18`}
+                        className="mx-auto mt-3 h-2 max-w-xs overflow-hidden rounded-full bg-light-sand"
+                    >
+                        <div
+                            className="h-full rounded-full bg-vibrant-green transition-[width]"
+                            style={{ width: `${(currentHoleNum / 18) * 100}%` }}
+                        />
+                    </div>
                 </div>
                 <RunningScoreSummary
                     runningScore={runningScore}
                     scoredHoles={scoredHoles}
                     vsPar={vsPar}
                 />
-                {error && <div className="mb-6 p-4 bg-red-50 border-l-4 border-red-500 text-red-700 text-sm">{error}</div>}
+                {error && (
+                    <div role="alert" className="mb-6 border-l-4 border-red-500 bg-red-50 p-4 text-sm text-red-700">
+                        {error}
+                    </div>
+                )}
                 {inputError && (
                     <p role="alert" className="mb-6 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
                         {inputError}

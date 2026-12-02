@@ -100,89 +100,99 @@ export default function YardageNoteEditor({
     };
 
     return (
-        <>
-            {savedNote && (
-                <aside className="mb-6 rounded-xl border border-light-sand bg-cream p-4" aria-label={`Saved course note for hole ${holeNumber}`}>
-                    <div className="flex items-center justify-between gap-3">
-                        <h2 className="font-semibold text-fairway-green">Saved course note</h2>
-                        <a href="#yardage-note-section" className="shrink-0 text-sm font-semibold text-vibrant-green underline">
-                            Edit note
-                        </a>
-                    </div>
-                    <p className="mt-2 line-clamp-3 whitespace-pre-wrap text-sm text-text-dark">{savedNote}</p>
-                </aside>
-            )}
-            <section
-                id="yardage-note-section"
-                className="mb-8 scroll-mt-4 rounded-xl border border-light-sand bg-cream p-5"
-                aria-labelledby="yardage-note-heading"
-            >
-            <div className="flex flex-wrap items-start justify-between gap-2">
-                <div>
-                    <h2 id="yardage-note-heading" className="font-semibold text-fairway-green">
-                        Course note · Hole {holeNumber}
-                    </h2>
-                    <p className="mt-1 text-sm text-text-dark">
+        <details className="group mb-8 rounded-xl border border-light-sand bg-cream">
+            <summary className="flex cursor-pointer list-none items-start gap-3 rounded-xl p-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fairway-green [&::-webkit-details-marker]:hidden">
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                    className="mt-1 h-4 w-4 shrink-0 text-vibrant-green transition-transform group-open:rotate-90"
+                >
+                    <path d="m9 18 6-6-6-6" />
+                </svg>
+                <span className="flex min-w-0 flex-col">
+                    <span className="font-semibold text-fairway-green">Course note · Hole {holeNumber}</span>
+                    <span className="mt-1 text-sm text-text-dark">
                         {isLoading
-                            ? "Loading saved course note..."
+                            ? "Loading saved note..."
                             : savedNote
-                              ? `Saved yardage-book note for ${courseName}.`
-                              : `No saved yardage-book note for this hole at ${courseName} yet.`}
+                              ? "Saved note · select to view or edit"
+                              : "Optional · add a course note"}
+                    </span>
+                    {savedNote && (
+                        <span className="mt-2 line-clamp-2 whitespace-pre-wrap text-sm text-text-dark">
+                            {savedNote}
+                        </span>
+                    )}
+                </span>
+            </summary>
+            <div id="yardage-note-section" className="border-t border-light-sand p-5">
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                    <p className="text-sm text-text-dark">
+                        {savedNote
+                            ? `Saved yardage-book note for ${courseName}.`
+                            : `No saved note for this hole at ${courseName} yet.`}
                     </p>
+                    <Link
+                        href="/toolkit/yardage-books"
+                        className="text-sm font-semibold text-vibrant-green underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fairway-green"
+                    >
+                        All yardage books
+                    </Link>
                 </div>
-                <Link href="/toolkit/yardage-books" className="text-sm font-semibold text-vibrant-green underline">
-                    All yardage books
-                </Link>
-            </div>
-            <label htmlFor="yardageNote" className="sr-only">
-                Yardage-book note for hole {holeNumber}
-            </label>
-            <textarea
-                id="yardageNote"
-                rows={3}
-                value={note}
-                onChange={(event) => {
-                    setNote(event.target.value);
-                    setSaveError(null);
-                    setStatus(null);
-                }}
-                placeholder="Add a note about this hole..."
-                disabled={isLoading || loadError !== null || isSaving}
-                className="mt-4 w-full resize-y rounded-lg border-2 border-gray-300 bg-white px-3 py-2 text-text-dark focus:border-vibrant-green focus:outline-none disabled:bg-gray-100"
-            />
-            {updatedAt !== undefined && savedNote && (
-                <p className="mt-2 text-xs text-text-dark/70">
-                    Last updated {new Date(updatedAt).toLocaleString()}
-                </p>
-            )}
-            {saveError && (
-                <p role="alert" className="mt-3 text-sm text-red-700">
-                    {saveError}
-                </p>
-            )}
-            {loadError && (
+                <label htmlFor="yardageNote" className="sr-only">
+                    Yardage-book note for hole {holeNumber}
+                </label>
+                <textarea
+                    id="yardageNote"
+                    rows={3}
+                    value={note}
+                    onChange={(event) => {
+                        setNote(event.target.value);
+                        setSaveError(null);
+                        setStatus(null);
+                    }}
+                    placeholder="Add a note about this hole..."
+                    disabled={isLoading || loadError !== null || isSaving}
+                    className="mt-4 w-full resize-y rounded-lg border-2 border-gray-300 bg-white px-3 py-2 text-text-dark focus:border-vibrant-green focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fairway-green disabled:bg-gray-100"
+                />
+                {updatedAt !== undefined && savedNote && (
+                    <p className="mt-2 text-xs text-text-dark/70">
+                        Last updated {new Date(updatedAt).toLocaleString()}
+                    </p>
+                )}
+                {saveError && (
+                    <p role="alert" className="mt-3 text-sm text-red-700">
+                        {saveError}
+                    </p>
+                )}
+                {loadError && (
+                    <button
+                        type="button"
+                        onClick={() => setReloadKey((key) => key + 1)}
+                        className="mt-3 min-h-12 text-sm font-semibold text-vibrant-green underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fairway-green"
+                    >
+                        Retry loading note
+                    </button>
+                )}
+                {status && (
+                    <p role="status" className="mt-3 text-sm text-green-800">
+                        {status}
+                    </p>
+                )}
                 <button
                     type="button"
-                    onClick={() => setReloadKey((key) => key + 1)}
-                    className="mt-3 text-sm font-semibold text-vibrant-green underline"
+                    onClick={() => void handleSave()}
+                    disabled={isLoading || loadError !== null || isSaving || note === savedNote}
+                    className="mt-4 min-h-12 rounded-lg bg-vibrant-green px-5 py-3 font-semibold text-white transition-colors hover:bg-fairway-green focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fairway-green disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                    Retry loading note
+                    {isSaving ? "Saving note..." : "Save course note"}
                 </button>
-            )}
-            {status && (
-                <p role="status" className="mt-3 text-sm text-green-800">
-                    {status}
-                </p>
-            )}
-            <button
-                type="button"
-                onClick={() => void handleSave()}
-                disabled={isLoading || loadError !== null || isSaving || note === savedNote}
-                className="mt-4 rounded-lg bg-vibrant-green px-5 py-3 font-semibold text-white transition-colors hover:bg-fairway-green disabled:cursor-not-allowed disabled:opacity-60"
-            >
-                {isSaving ? "Saving note..." : "Save course note"}
-            </button>
-            </section>
-        </>
+            </div>
+        </details>
     );
 }

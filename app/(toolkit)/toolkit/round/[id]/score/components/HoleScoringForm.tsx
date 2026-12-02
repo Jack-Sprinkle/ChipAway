@@ -16,6 +16,10 @@ export default function HoleScoringForm({
     onChange,
     onInputError,
 }: HoleScoringFormProps) {
+    const hasOptionalDetails = Boolean(
+        hole.teeClub || hole.fairway || hole.girMissDirection || hole.penaltyCount !== undefined,
+    );
+
     const handleParChange = (value: string) => {
         const result = parseIntegerInput(value, 3, 5);
         if (result.kind === "valid") {
@@ -87,9 +91,9 @@ export default function HoleScoringForm({
     };
 
     return (
-        <form className="space-y-6 mb-8" onSubmit={(event) => event.preventDefault()}>
+        <form className="mb-8 space-y-5" onSubmit={(event) => event.preventDefault()}>
             <fieldset disabled={disabled}>
-                <legend className="block font-semibold text-fairway-green mb-2">Par</legend>
+                <legend className="mb-2 block font-semibold text-fairway-green">Par</legend>
                 <div className="grid grid-cols-3 gap-2">
                     {[3, 4, 5].map((par) => (
                         <label key={par} className="cursor-pointer">
@@ -108,128 +112,153 @@ export default function HoleScoringForm({
                     ))}
                 </div>
             </fieldset>
-            <div>
-                <label htmlFor="teeClub" className="block font-semibold text-fairway-green mb-2">
-                    Tee Club
-                </label>
-                <select
-                    id="teeClub"
-                    value={hole.teeClub ?? ""}
-                    onChange={(event) => handleTeeClubChange(event.target.value)}
-                    disabled={disabled}
-                    className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg text-lg focus:border-vibrant-green focus:outline-none transition-colors"
-                >
-                    <option value="">Select club</option>
-                    {GOLF_CLUBS.map((club) => (
-                        <option key={club} value={club}>
-                            {club}
-                        </option>
-                    ))}
-                </select>
+            <div className="grid grid-cols-2 gap-3">
+                <div>
+                    <label htmlFor="score" className="mb-2 block font-semibold text-fairway-green">
+                        Score
+                    </label>
+                    <input
+                        id="score"
+                        type="number"
+                        inputMode="numeric"
+                        value={hole.score ?? ""}
+                        onChange={(event) => handleScoreChange(event.target.value)}
+                        placeholder="Score"
+                        disabled={disabled}
+                        className="w-full rounded-lg border-2 border-gray-300 px-3 py-3 text-center text-2xl font-bold transition-colors focus:border-vibrant-green focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fairway-green"
+                        min={1}
+                        step={1}
+                    />
+                </div>
+                <div>
+                    <label htmlFor="putts" className="mb-2 block font-semibold text-fairway-green">
+                        Putts
+                    </label>
+                    <input
+                        id="putts"
+                        type="number"
+                        inputMode="numeric"
+                        value={hole.putts ?? ""}
+                        onChange={(event) => handlePuttsChange(event.target.value)}
+                        placeholder="Putts"
+                        disabled={disabled}
+                        className="w-full rounded-lg border-2 border-gray-300 px-3 py-3 text-center text-2xl font-bold transition-colors focus:border-vibrant-green focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fairway-green"
+                        min={0}
+                        step={1}
+                    />
+                </div>
             </div>
-            <div>
-                <label htmlFor="score" className="block font-semibold text-fairway-green mb-2">
-                    Score
-                </label>
-                <input
-                    id="score"
-                    type="number"
-                    value={hole.score ?? ""}
-                    onChange={(event) => handleScoreChange(event.target.value)}
-                    placeholder="Enter score"
-                    disabled={disabled}
-                    className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg text-2xl text-center font-bold focus:border-vibrant-green focus:outline-none transition-colors"
-                    min={1}
-                    step={1}
-                />
-            </div>
-            <div>
-                <label htmlFor="putts" className="block font-semibold text-fairway-green mb-2">
-                    Putts
-                </label>
-                <input
-                    id="putts"
-                    type="number"
-                    value={hole.putts ?? ""}
-                    onChange={(event) => handlePuttsChange(event.target.value)}
-                    placeholder="Enter putts"
-                    disabled={disabled}
-                    className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg text-2xl text-center font-bold focus:border-vibrant-green focus:outline-none transition-colors"
-                    min={0}
-                    step={1}
-                />
-            </div>
-            {(hole.parValue === 4 || hole.parValue === 5) && (
-                <fieldset disabled={disabled}>
-                    <legend className="block font-semibold text-fairway-green mb-2">Fairway</legend>
-                    <div className="grid grid-cols-2 gap-2">
-                        {[
-                            { value: "hit", label: "Hit" },
-                            { value: "left", label: "Missed left" },
-                            { value: "right", label: "Missed right" },
-                            { value: "bunker", label: "Fairway bunker" },
-                        ].map((option) => (
-                            <label key={option.value} className="cursor-pointer">
-                                <input
-                                    type="radio"
-                                    name="fairway"
-                                    value={option.value}
-                                    checked={hole.fairway === option.value}
-                                    onChange={(event) => handleFairwayChange(event.target.value)}
-                                    className="peer sr-only"
-                                />
-                                <span className="flex min-h-12 items-center justify-center rounded-lg border-2 border-gray-300 bg-white px-2 text-center text-sm font-semibold text-fairway-green transition-colors peer-checked:border-vibrant-green peer-checked:bg-vibrant-green peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-vibrant-green">
-                                    {option.label}
-                                </span>
-                            </label>
-                        ))}
+
+            <details className="group rounded-xl border border-light-sand bg-cream">
+                <summary className="flex min-h-12 cursor-pointer list-none items-center gap-3 px-4 py-3 font-semibold text-fairway-green focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fairway-green [&::-webkit-details-marker]:hidden">
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth={2}
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                        className="h-4 w-4 shrink-0 text-vibrant-green transition-transform group-open:rotate-90"
+                    >
+                        <path d="m9 18 6-6-6-6" />
+                    </svg>
+                    <span>Optional details{hasOptionalDetails ? " · Details added" : ""}</span>
+                </summary>
+                <div className="space-y-5 border-t border-light-sand px-4 py-4">
+                    <div>
+                        <label htmlFor="teeClub" className="mb-2 block font-semibold text-fairway-green">
+                            Tee club
+                        </label>
+                        <select
+                            id="teeClub"
+                            value={hole.teeClub ?? ""}
+                            onChange={(event) => handleTeeClubChange(event.target.value)}
+                            disabled={disabled}
+                            className="w-full rounded-lg border-2 border-gray-300 px-4 py-3 text-lg transition-colors focus:border-vibrant-green focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fairway-green"
+                        >
+                            <option value="">Select club</option>
+                            {GOLF_CLUBS.map((club) => (
+                                <option key={club} value={club}>
+                                    {club}
+                                </option>
+                            ))}
+                        </select>
                     </div>
-                </fieldset>
-            )}
-            {isMissedGreen(hole) && (
-                <fieldset disabled={disabled}>
-                    <legend className="block font-semibold text-fairway-green mb-2">Green miss direction</legend>
-                    <div className="grid grid-cols-2 gap-2">
-                        {[
-                            { value: "left", label: "Left" },
-                            { value: "right", label: "Right" },
-                            { value: "short", label: "Short" },
-                            { value: "long", label: "Long" },
-                            { value: "bunker", label: "Greenside bunker" },
-                        ].map((option) => (
-                            <label key={option.value} className="cursor-pointer">
-                                <input
-                                    type="radio"
-                                    name="girMissDirection"
-                                    value={option.value}
-                                    checked={hole.girMissDirection === option.value}
-                                    onChange={(event) => handleGIRMissDirectionChange(event.target.value)}
-                                    className="peer sr-only"
-                                />
-                                <span className="flex min-h-12 items-center justify-center rounded-lg border-2 border-gray-300 bg-white px-2 text-center text-sm font-semibold text-fairway-green transition-colors peer-checked:border-vibrant-green peer-checked:bg-vibrant-green peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-vibrant-green">
-                                    {option.label}
-                                </span>
-                            </label>
-                        ))}
+                    {(hole.parValue === 4 || hole.parValue === 5) && (
+                        <fieldset disabled={disabled}>
+                            <legend className="mb-2 block font-semibold text-fairway-green">Fairway</legend>
+                            <div className="grid grid-cols-2 gap-2">
+                                {[
+                                    { value: "hit", label: "Hit" },
+                                    { value: "left", label: "Missed left" },
+                                    { value: "right", label: "Missed right" },
+                                    { value: "bunker", label: "Fairway bunker" },
+                                ].map((option) => (
+                                    <label key={option.value} className="cursor-pointer">
+                                        <input
+                                            type="radio"
+                                            name="fairway"
+                                            value={option.value}
+                                            checked={hole.fairway === option.value}
+                                            onChange={(event) => handleFairwayChange(event.target.value)}
+                                            className="peer sr-only"
+                                        />
+                                        <span className="flex min-h-12 items-center justify-center rounded-lg border-2 border-gray-300 bg-white px-2 text-center text-sm font-semibold text-fairway-green transition-colors peer-checked:border-vibrant-green peer-checked:bg-vibrant-green peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-vibrant-green">
+                                            {option.label}
+                                        </span>
+                                    </label>
+                                ))}
+                            </div>
+                        </fieldset>
+                    )}
+                    {isMissedGreen(hole) && (
+                        <fieldset disabled={disabled}>
+                            <legend className="mb-2 block font-semibold text-fairway-green">Green miss direction</legend>
+                            <div className="grid grid-cols-2 gap-2">
+                                {[
+                                    { value: "left", label: "Left" },
+                                    { value: "right", label: "Right" },
+                                    { value: "short", label: "Short" },
+                                    { value: "long", label: "Long" },
+                                    { value: "bunker", label: "Greenside bunker" },
+                                ].map((option) => (
+                                    <label key={option.value} className="cursor-pointer">
+                                        <input
+                                            type="radio"
+                                            name="girMissDirection"
+                                            value={option.value}
+                                            checked={hole.girMissDirection === option.value}
+                                            onChange={(event) => handleGIRMissDirectionChange(event.target.value)}
+                                            className="peer sr-only"
+                                        />
+                                        <span className="flex min-h-12 items-center justify-center rounded-lg border-2 border-gray-300 bg-white px-2 text-center text-sm font-semibold text-fairway-green transition-colors peer-checked:border-vibrant-green peer-checked:bg-vibrant-green peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-vibrant-green">
+                                            {option.label}
+                                        </span>
+                                    </label>
+                                ))}
+                            </div>
+                        </fieldset>
+                    )}
+                    <div>
+                        <label htmlFor="penaltyCount" className="mb-2 block font-semibold text-fairway-green">
+                            Penalties
+                        </label>
+                        <input
+                            id="penaltyCount"
+                            type="number"
+                            inputMode="numeric"
+                            value={hole.penaltyCount ?? ""}
+                            onChange={(event) => handlePenaltyCountChange(event.target.value)}
+                            placeholder="0"
+                            disabled={disabled}
+                            className="w-full rounded-lg border-2 border-gray-300 px-4 py-3 text-lg transition-colors focus:border-vibrant-green focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fairway-green"
+                            min={0}
+                            step={1}
+                        />
                     </div>
-                </fieldset>
-            )}
-            <div>
-                <label htmlFor="penaltyCount" className="block font-semibold text-fairway-green mb-2">
-                    Penalties
-                </label>
-                <input
-                    id="penaltyCount"
-                    type="number"
-                    value={hole.penaltyCount ?? ""}
-                    onChange={(event) => handlePenaltyCountChange(event.target.value)}
-                    placeholder="0"
-                    disabled={disabled}
-                    className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg text-lg focus:border-vibrant-green focus:outline-none transition-colors"
-                    min={0}
-                    step={1}
-                />
-            </div>
+                </div>
+            </details>
         </form>
     );
 }

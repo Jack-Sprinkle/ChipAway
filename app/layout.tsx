@@ -2,8 +2,8 @@ import { GeistSans } from "geist/font/sans";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
-import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
+import RouteAwareFooter from "./components/RouteAwareFooter";
 import "./globals.css";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://chipawaygolf.com";
@@ -46,7 +46,7 @@ export default function RootLayout({
             <body className="bg-cream text-text-dark antialiased">
                 <Header />
                 {children}
-                <Footer />
+                <RouteAwareFooter />
                 <Analytics />
                 <SpeedInsights />
             </body>

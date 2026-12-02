@@ -22,36 +22,46 @@ export default function ScoringNavigation({
     const isBusy = isSaving || isSavingYardageNote;
 
     return (
-        <div className="space-y-3">
-            <div className="flex gap-3">
-                <button
-                    type="button"
-                    onClick={onPrevious}
-                    disabled={isFirstHole || isBusy}
-                    className="flex-1 px-4 py-3 border-2 border-vibrant-green text-vibrant-green font-semibold rounded-lg hover:bg-cream transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                    ← Previous
-                </button>
-                <button
-                    type="button"
-                    onClick={onNext}
-                    disabled={isLastHole || isBusy || !isHoleComplete}
-                    className="flex-1 px-4 py-3 border-2 border-vibrant-green text-vibrant-green font-semibold rounded-lg hover:bg-cream transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                    Next →
-                </button>
-            </div>
+        <nav
+            aria-label="Hole navigation"
+            className="fixed inset-x-0 bottom-0 z-20 border-t border-light-sand bg-white/95 px-6 pt-3 pb-[calc(0.75rem_+_env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(0,0,0,0.08)] backdrop-blur"
+        >
+            <div className="mx-auto max-w-md space-y-3">
+                {!isHoleComplete && (
+                    <p role="status" className="text-center text-sm text-text-dark">
+                        Enter par, score, and putts to continue.
+                    </p>
+                )}
+                <div className="flex gap-3">
+                    <button
+                        type="button"
+                        onClick={onPrevious}
+                        disabled={isFirstHole || isBusy}
+                        className="min-h-12 flex-1 rounded-lg border-2 border-vibrant-green px-4 py-3 font-semibold text-vibrant-green transition-colors hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fairway-green disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                        ← Previous
+                    </button>
+                    <button
+                        type="button"
+                        onClick={onNext}
+                        disabled={isLastHole || isBusy || !isHoleComplete}
+                        className="min-h-12 flex-1 rounded-lg border-2 border-vibrant-green px-4 py-3 font-semibold text-vibrant-green transition-colors hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fairway-green disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                        Next →
+                    </button>
+                </div>
 
-            {isLastHole && (
-                <button
-                    type="button"
-                    onClick={onComplete}
-                    disabled={isBusy || !isHoleComplete}
-                    className="w-full px-4 py-3 bg-vibrant-green text-white font-semibold rounded-lg hover:bg-fairway-green transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                    {isSaving ? "Completing..." : "Complete Round"}
-                </button>
-            )}
-        </div>
+                {isLastHole && (
+                    <button
+                        type="button"
+                        onClick={onComplete}
+                        disabled={isBusy || !isHoleComplete}
+                        className="min-h-12 w-full rounded-lg bg-vibrant-green px-4 py-3 font-semibold text-white transition-colors hover:bg-fairway-green focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fairway-green disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                        {isSaving ? "Completing..." : "Complete Round"}
+                    </button>
+                )}
+            </div>
+        </nav>
     );
 }

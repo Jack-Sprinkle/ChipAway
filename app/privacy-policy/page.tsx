@@ -7,6 +7,7 @@ const sections = [
             "You may voluntarily provide information when using certain features of Chip Away Golf, including your email address when subscribing to the newsletter and details you provide when contacting us.",
             "You do not need an account to read the website or use the scorecard.",
             "The scorecard currently does not require an account and does not use a dedicated Chip Away Golf backend to store your golf rounds. The information you enter is stored locally on the device and browser you use to access the application. Chip Away Golf does not currently receive, store, or have access to this data.",
+            "Course lookup is optional. If you search for a course, the course or club name you enter is sent to GolfCourseAPI to retrieve public course and tee information. If you select a result, its public course ID is used to fetch the details. Round scores, practice-session information, and yardage-book notes are not included in these requests. The app does not intentionally persist course searches or user records on its backend; hosting and API providers may process request information under their own privacy practices.",
             "Because this information is stored locally, clearing browser site data or deleting application storage may result in the loss of saved rounds. If the app adds accounts, cloud storage, or sync features, this policy will be updated accordingly.",
         ],
     },
@@ -51,7 +52,8 @@ const sections = [
     {
         title: "Third-Party Services",
         content: [
-            "Chip Away Golf currently uses third-party services to help operate the website, including Vercel for hosting and infrastructure, Vercel Web Analytics for general traffic insights, and Vercel Speed Insights for performance monitoring.",
+            "Chip Away Golf currently uses third-party services to help operate the website, including Vercel for hosting and infrastructure, Vercel Web Analytics for general traffic insights, Vercel Speed Insights for performance monitoring, and GolfCourseAPI for optional public course and tee lookups.",
+            "When you use course lookup, GolfCourseAPI receives the search term or selected public course ID. Review GolfCourseAPI's own privacy practices for information about its handling of those requests.",
             "As part of providing its hosting services, Vercel may process information associated with requests to our website, including IP addresses, information derived from IP addresses, system configuration details, traffic information, and technical logs.",
             "We may also use a newsletter provider to manage subscriptions and email delivery.",
         ],
@@ -118,7 +120,7 @@ export default function PrivacyPage() {
                 <header className="mb-10 rounded-2xl border border-fairway-green/15 bg-white p-8 shadow-[0_10px_30px_rgba(45,80,22,0.08)] md:p-10">
                     <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-vibrant-green">Legal</p>
                     <h1 className="text-4xl font-black tracking-tight text-fairway-green md:text-5xl">Privacy Policy</h1>
-                    <p className="mt-4 text-sm text-text-dark/70">Last updated: September 16, 2026</p>
+                    <p className="mt-4 text-sm text-text-dark/70">Last updated: December 3, 2026</p>
                 </header>
 
                 <article className="rounded-2xl border border-fairway-green/15 bg-white p-6 shadow-[0_10px_30px_rgba(45,80,22,0.06)] md:p-10">

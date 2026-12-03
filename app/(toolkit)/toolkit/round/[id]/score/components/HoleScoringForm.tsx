@@ -21,7 +21,7 @@ export default function HoleScoringForm({
     );
 
     const handleParChange = (value: string) => {
-        const result = parseIntegerInput(value, 3, 5);
+        const result = parseIntegerInput(value, 3, 6);
         if (result.kind === "valid") {
             onChange({ parValue: result.value });
         } else if (result.kind === "invalid") {
@@ -95,7 +95,7 @@ export default function HoleScoringForm({
             <fieldset disabled={disabled}>
                 <legend className="mb-2 block font-semibold text-fairway-green">Par</legend>
                 <div className="grid grid-cols-3 gap-2">
-                    {[3, 4, 5].map((par) => (
+                    {[3, 4, 5, 6].map((par) => (
                         <label key={par} className="cursor-pointer">
                             <input
                                 type="radio"

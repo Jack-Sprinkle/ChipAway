@@ -25,6 +25,7 @@ export type GIRMissDirection = "left" | "right" | "short" | "long" | "bunker";
 export interface Hole {
     holeNumber: number; // 1-18
     parValue?: number; // Par value (entered by user during scoring)
+    yardage?: number; // Tee-set yardage, when provided
     score?: number; // Strokes taken (entered by user during scoring)
     putts?: number; // Number of putts (entered by user during scoring)
     fairway?: FairwayOutcome;
@@ -37,6 +38,8 @@ export interface Hole {
 export interface Round {
     id: string; // Unique identifier (timestamp-based)
     courseName: string; // Name of the course
+    courseId?: string; // Public course identifier, when selected from course lookup
+    teeName?: string; // Selected tee-set name
     courseRating: number; // Rating of the course
     courseSlope: number; // Slope of the course
     date: number; // Timestamp when round was started

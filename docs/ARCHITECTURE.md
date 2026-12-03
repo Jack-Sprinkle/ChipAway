@@ -30,7 +30,10 @@ This is a concise guide to the current implementation. The code is the source of
 ## External services and future course data
 
 - The root layout includes Vercel Analytics and Speed Insights. Newsletter signup is handled through Buttondown.
-- No golf course data API is currently integrated. Before adding one, verify its license, attribution requirements, rate limits, course identity/matching behavior, caching rules, and offline fallback. Keep golf records local unless a future feature explicitly obtains informed user consent for another use.
+- Optional course search uses server-side `app/api/courses/search` and `app/api/courses/[id]` routes to fetch public course and tee information from GolfCourseAPI. The `GOLFCOURSE_API_KEY` environment variable is server-only; responses are not persisted by the app backend.
+- A selected course ID, tee name, course ratings, hole pars, and yardages are saved as part of the user's local round in IndexedDB. Search terms and selected course details are not sent alongside round, practice, or yardage-book data.
+- Course lookup can be skipped. If it is unavailable, users can continue with manual course details and hole-by-hole scoring. OpenStreetMap/Overpass hole geometry is planned but not yet integrated.
+- Before release, confirm provider terms, attribution, request quotas, and hosting log retention. Offline course lookup is unavailable unless course details are already part of a locally saved round.
 
 ## Project checks
 

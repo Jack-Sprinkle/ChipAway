@@ -195,6 +195,11 @@ export default function ScoringPage({ params }: { params: Promise<{ id: string }
                     <p className="text-text-dark mb-1">{currentRound.courseName}</p>
                     <h1 className="text-4xl font-bold text-fairway-green mb-2">Hole {currentHoleNum}</h1>
                     <p className="text-sm text-text-dark">Hole {currentHoleNum} of 18</p>
+                    {currentRound.teeName && (
+                        <p className="mt-1 text-sm text-text-dark">
+                            {currentRound.teeName} tees{currentHole.yardage ? ` · ${currentHole.yardage} yd` : ""}
+                        </p>
+                    )}
                     <div
                         role="progressbar"
                         aria-label="Current hole"

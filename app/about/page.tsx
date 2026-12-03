@@ -13,7 +13,7 @@ export default function AboutPage() {
             <section className="max-w-4xl mx-auto">
                 <p className="text-sm uppercase tracking-[0.18em] text-vibrant-green font-bold mb-5">About Chip Away Golf</p>
 
-                <h1 className="text-4xl md:text-6xl font-bold text-fairway-green mb-6">Built for the golfers still learning to love the work.</h1>
+                <h1 className="text-4xl md:text-6xl font-bold text-fairway-green mb-6">Built for golfers who are still learning the game.</h1>
 
                 <p className="text-lg leading-relaxed mb-5">
                     Chip Away Golf exists to help golfers improve without losing sight of why they started playing. It&apos;s a home for thoughtful

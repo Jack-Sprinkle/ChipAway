@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import LocalDataNotice from "@/app/components/LocalDataNotice";
 
 function IconShell({ children }: { children: ReactNode }) {
     return (
@@ -56,11 +57,10 @@ export default function HomePage() {
                 <div className="max-w-3xl mx-auto">
                     <div className="mb-6">
                         <h1 className="text-5xl md:text-6xl font-bold text-fairway-green mb-3">Golf Toolkit</h1>
-                        <p className="text-xl text-vibrant-green font-semibold">Your game, all in one place</p>
+                        <p className="text-xl text-vibrant-green font-semibold">Rounds, practice, and course notes</p>
                     </div>
                     <p className="text-lg text-text-dark mb-8 leading-relaxed">
-                        Track more than your score. Record the details of each round, review your game and practice tendencies, and keep useful notes
-                        for the courses you play.
+                        Track a round, log practice shots, or save your own notes for a course you play. Stats and patterns build as you add data.
                     </p>
                     <div className="mx-auto mb-4 w-full max-w-sm">
                         <Link
@@ -69,6 +69,9 @@ export default function HomePage() {
                         >
                             Start New Round
                         </Link>
+                    </div>
+                    <div className="mx-auto mb-8 max-w-2xl">
+                        <LocalDataNotice />
                     </div>
                     <div className="mx-auto mb-12 grid max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
                         <Link
@@ -104,7 +107,7 @@ export default function HomePage() {
             </section>
             <section className="bg-white px-6 py-16">
                 <div className="max-w-4xl mx-auto">
-                    <h2 className="text-3xl font-bold text-fairway-green mb-12 text-center">A toolkit for the whole game</h2>
+                    <h2 className="text-3xl font-bold text-fairway-green mb-12 text-center">A few practical tools for learning your game</h2>
 
                     <div className="grid md:grid-cols-3 gap-8">
                         <div className="bg-cream p-6 rounded-lg">
@@ -119,7 +122,7 @@ export default function HomePage() {
                         <div className="bg-cream p-6 rounded-lg">
                             <div className="flex gap-2">
                                 <ChartBarIcon />
-                                <h3 className="text-xl font-semibold text-fairway-green mt-4 mb-3">Understand Your Tendencies</h3>
+                                <h3 className="text-xl font-semibold text-fairway-green mt-4 mb-3">See Your Tendencies</h3>
                             </div>
                             <p className="text-text-dark">
                                 Review handicap, fairway and green-in-regulation rates, three-putts, scrambling, and practice-shot patterns by club.
@@ -128,11 +131,11 @@ export default function HomePage() {
                         <div className="bg-cream p-6 rounded-lg">
                             <div className="flex gap-2">
                                 <MapPinIcon />
-                                <h3 className="text-xl font-semibold text-fairway-green mt-4 mb-3">Learn Each Course</h3>
+                                <h3 className="text-xl font-semibold text-fairway-green mt-4 mb-3">Keep Course Notes</h3>
                             </div>
 
                             <p className="text-text-dark">
-                                Build an 18-hole yardage book and revisit your notes the next time you play that course.
+                                Save your own hole-by-hole observations and revisit them the next time you play.
                             </p>
                         </div>
                     </div>
@@ -141,12 +144,12 @@ export default function HomePage() {
             <section className="bg-cream px-6 py-16">
                 <div className="mx-auto max-w-4xl rounded-2xl bg-white p-8 text-center md:p-12">
                     <p className="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-vibrant-green">What we&apos;re building toward</p>
-                    <h2 className="text-3xl font-bold text-fairway-green md:text-4xl">Turn what you learn into a game plan.</h2>
+                    <h2 className="text-3xl font-bold text-fairway-green md:text-4xl">Pre-round game plans are in development.</h2>
                     <p className="mx-auto mt-5 max-w-2xl leading-relaxed text-text-dark">
                         Your round history, practice tendencies, and course notes can tell a bigger story together. We&apos;re working toward
                         personalized pre-round plans that bring those pieces together to help you prepare for the course ahead.
                     </p>
-                    <p className="mt-5 text-sm font-semibold text-vibrant-green">Pre-round game plans are in development.</p>
+                    <p className="mt-5 text-sm font-semibold text-vibrant-green">This is a future direction, not an available feature.</p>
                 </div>
             </section>
             <section className="bg-white px-6 py-12 text-center">

@@ -8,6 +8,7 @@ import { createRound } from "@/lib/utils";
 import { getAllYardageBooks, normalizeCourseName, saveRound } from "@/lib/db";
 import { cacheUrls } from "@/lib/service-worker";
 import type { YardageBook } from "@/lib/types";
+import LocalDataNotice from "@/app/components/LocalDataNotice";
 
 export default function NewRoundPage() {
     const router = useRouter();
@@ -98,7 +99,13 @@ export default function NewRoundPage() {
                         ← Back to Home
                     </Link>
                     <h1 className="text-4xl font-bold text-fairway-green mt-4 mb-2">New Round</h1>
-                    <p className="text-text-dark">Enter your course name. You&apos;ll input par, score, and putts for each hole as you go.</p>
+                    <p className="text-text-dark">Enter a course name to start. Add par, score, and putts as you play each hole.</p>
+                    <p className="mt-2 text-sm text-text-dark/75">
+                        Course rating and slope are optional. Add them if you know them to get a basic handicap estimate.
+                    </p>
+                    <div className="mt-5">
+                        <LocalDataNotice />
+                    </div>
                 </div>
                 {error && <div className="mb-6 p-4 bg-red-50 border-l-4 border-red-500 text-red-700">{error}</div>}
                 <form onSubmit={handleStartRound} className="space-y-6">
@@ -162,7 +169,7 @@ export default function NewRoundPage() {
                         </div>
                         <div>
                             <label htmlFor="courseRating" className="block font-semibold text-fairway-green mb-2">
-                                Course Rating
+                                Course rating <span className="font-normal text-text-dark/70">(optional)</span>
                             </label>
                             <input
                                 id="courseRating"
@@ -176,12 +183,11 @@ export default function NewRoundPage() {
                                 placeholder="73.4"
                                 className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-vibrant-green focus:outline-none transition-colors text-lg"
                                 disabled={isLoading}
-                                autoFocus
                             />
                         </div>
                         <div>
                             <label htmlFor="courseSlope" className="block font-semibold text-fairway-green mb-2">
-                                Course Slope
+                                Course slope <span className="font-normal text-text-dark/70">(optional)</span>
                             </label>
                             <input
                                 id="courseSlope"
@@ -195,7 +201,6 @@ export default function NewRoundPage() {
                                 placeholder="137"
                                 className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-vibrant-green focus:outline-none transition-colors text-lg"
                                 disabled={isLoading}
-                                autoFocus
                             />
                         </div>
                     </div>

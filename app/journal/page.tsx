@@ -19,8 +19,7 @@ export default function JournalPage() {
                 <p className="text-sm uppercase tracking-[0.18em] text-vibrant-green font-bold mb-5">Journal</p>
                 <h1 className="text-4xl md:text-6xl font-bold text-fairway-green mb-6">Notes from the ongoing work.</h1>
                 <p className="text-lg leading-relaxed max-w-2xl">
-                    The journal will collect reflections, course notes, practice ideas, and useful lessons from the ongoing work of improving one shot
-                    at a time.
+                    The journal gathers reflections, course notes, practice ideas, and lessons from the ongoing work of improving one shot at a time.
                 </p>
                 <Link
                     href="/rss.xml"

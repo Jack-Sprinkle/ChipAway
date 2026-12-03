@@ -2,7 +2,7 @@
 
 Chip Away Golf is a lightweight golf scorekeeper and journal built with Next.js, React, TypeScript, and Tailwind CSS.
 
-The app is designed for golfers who want a simple, privacy-focused way to track rounds and practice. It does not require an account, collect location data, or send golf data to a cloud service. Round, practice, and yardage-book data is stored locally on the user's device.
+The app is designed for golfers who want a simple, privacy-conscious way to track rounds and practice. It does not require an account or use GPS-based course tracking. Round, practice, and yardage-book data is stored locally on the user's device and is not sent to an app backend.
 
 ## Current Status
 

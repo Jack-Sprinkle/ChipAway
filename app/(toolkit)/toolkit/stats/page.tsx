@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { getAllPracticeSessions, getAllRounds } from "@/lib/db";
-import { calculateHandicap, calculateScoringStats, getPerformanceTone } from "@/lib/utils";
+import { calculateHandicap, calculateScoringStats } from "@/lib/utils";
 import { PracticeDirection, PracticeSession, PracticeShot, Round } from "@/lib/types";
 
 const contactOptions = ["fat", "thin", "good"] as const;
@@ -18,12 +18,12 @@ function getBreakdown<T extends string>(values: T[], options: readonly T[]) {
 function CategoryBreakdown<T extends string>({ title, values, options }: { title: string; values: T[]; options: readonly T[] }) {
     return (
         <div>
-            <h4 className="text-sm font-semibold text-slate-700">{title}</h4>
+            <h4 className="text-sm font-semibold text-fairway-green">{title}</h4>
             <ul className="mt-2 space-y-2">
                 {getBreakdown(values, options).map(({ value, count, percentage }) => (
                     <li key={value} className="flex items-center justify-between gap-3 text-sm">
-                        <span className="capitalize text-slate-600">{value}</span>
-                        <span className="whitespace-nowrap font-medium text-slate-800">{count} ({percentage.toFixed(0)}%)</span>
+                        <span className="capitalize text-text-dark/75">{value}</span>
+                        <span className="whitespace-nowrap font-medium text-text-dark">{count} ({percentage.toFixed(0)}%)</span>
                     </li>
                 ))}
             </ul>
@@ -42,14 +42,14 @@ function OverallTendencies({ shots }: { shots: PracticeShot[] }) {
         <div className="rounded-xl border border-vibrant-green/20 bg-cream p-4">
             <div className="mb-3">
                 <h3 className="font-semibold text-fairway-green">Overall tendencies</h3>
-                <p className="text-xs text-slate-600">Most common result in each category across all clubs</p>
+                <p className="text-xs text-text-dark/70">Most common result in each category across all clubs</p>
             </div>
             <div className="grid gap-3 sm:grid-cols-3">
                 {tendencies.map(({ title, value, count, percentage }) => (
                     <div key={title} className="rounded-lg bg-white p-3">
-                        <p className="text-xs font-medium text-slate-500">{title}</p>
-                        <p className="mt-1 text-lg font-semibold capitalize text-slate-900">{value}</p>
-                        <p className="text-sm text-slate-600">{count} of {shots.length} ({percentage.toFixed(0)}%)</p>
+                        <p className="text-xs font-medium text-text-dark/70">{title}</p>
+                        <p className="mt-1 text-lg font-semibold capitalize text-fairway-green">{value}</p>
+                        <p className="text-sm text-text-dark/75">{count} of {shots.length} ({percentage.toFixed(0)}%)</p>
                     </div>
                 ))}
             </div>
@@ -71,23 +71,23 @@ function PracticeStats({ sessions }: { sessions: PracticeSession[] }) {
     const allShots = clubs.flatMap(([, shots]) => shots);
 
     return (
-        <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <section className="overflow-hidden rounded-2xl border border-light-sand bg-white shadow-sm">
             <details className="group">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 marker:content-none [&::-webkit-details-marker]:hidden">
                     <span>
                         <span className="block text-2xl font-bold text-fairway-green">Practice Stats</span>
-                        <span className="mt-1 block text-sm text-slate-600">All sessions · {shotCount} shot(s) logged</span>
+                        <span className="mt-1 block text-sm text-text-dark/70">All sessions · {shotCount} shot(s) logged</span>
                     </span>
                     <span className="text-sm font-semibold text-vibrant-green">
                         <span className="group-open:hidden">Expand</span>
                         <span className="hidden group-open:inline">Collapse</span>
                     </span>
                 </summary>
-                <div className="space-y-4 border-t border-slate-200 p-5">
+                <div className="space-y-4 border-t border-light-sand p-5">
                     {clubs.length === 0 ? (
-                        <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center">
-                            <p className="font-semibold text-slate-800">No practice shots recorded yet</p>
-                            <p className="mt-1 text-sm text-slate-600">Start a practice session to see your breakdown by club.</p>
+                        <div className="rounded-xl border border-dashed border-light-sand bg-cream p-6 text-center">
+                            <p className="font-semibold text-fairway-green">No practice shots recorded yet</p>
+                            <p className="mt-1 text-sm text-text-dark/70">Start a practice session to see your breakdown by club.</p>
                             <Link href="/toolkit/practice" className="mt-4 inline-flex rounded-lg bg-vibrant-green px-4 py-2 text-sm font-semibold text-white hover:bg-fairway-green">
                                 Start Practicing
                             </Link>
@@ -98,10 +98,10 @@ function PracticeStats({ sessions }: { sessions: PracticeSession[] }) {
                             <div className="space-y-4">
                                 <h3 className="text-lg font-semibold text-fairway-green">By club</h3>
                                 {clubs.map(([club, shots]) => (
-                                    <article key={club} className="rounded-xl border border-slate-200 p-5">
+                                    <article key={club} className="rounded-xl border border-light-sand p-5">
                                         <div className="mb-4 flex items-baseline justify-between gap-4">
-                                            <h4 className="text-lg font-semibold text-slate-900">{club}</h4>
-                                            <p className="text-sm text-slate-600">{shots.length} shot(s)</p>
+                                            <h4 className="text-lg font-semibold text-fairway-green">{club}</h4>
+                                            <p className="text-sm text-text-dark/70">{shots.length} shot(s)</p>
                                         </div>
                                         <div className="grid gap-5 sm:grid-cols-3">
                                             <CategoryBreakdown title="Contact" values={shots.map((shot) => shot.contact)} options={contactOptions} />
@@ -145,15 +145,9 @@ export default function StatsPage() {
 
     const handicap = calculateHandicap(rounds);
     const scoringStats = calculateScoringStats(rounds);
-    const threePuttTone = getPerformanceTone(scoringStats.threePuttPercentage, "three-putt");
-    const girTone = getPerformanceTone(scoringStats.GIRPercentage, "gir");
-    const scramblingTone = getPerformanceTone(scoringStats.scramblingPercentage, "scrambling");
-    const fairwaysTone = getPerformanceTone(scoringStats.fairwayPercentage, "fairways");
     const completedRounds = rounds.filter((round) => round.completed).length;
 
     const roundsWithScores = rounds.filter((round) => round.holes.some((hole) => hole.score !== undefined && hole.parValue !== undefined)).length;
-
-    const eligibleRounds = rounds.filter((round) => round.completed && round.courseRating > 0 && round.courseSlope > 0).length;
 
     const latestRound = rounds[0];
 
@@ -201,88 +195,79 @@ export default function StatsPage() {
                         </Link>
                     </div>
                 </div>
-                <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm">
-                    <p className="text-sm font-semibold uppercase tracking-[0.2em] text-slate-500">Handicap index</p>
-                    <p className="mt-3 text-4xl font-semibold text-slate-900">{handicap !== null ? handicap.toFixed(1) : "—"}</p>
-                    <p className="mt-3 text-sm text-slate-600">
+                <p className="text-sm text-text-dark/75">
+                    These summaries describe the rounds and shots you&apos;ve recorded; they are not a swing diagnosis.
+                </p>
+                <div className="rounded-2xl border border-light-sand bg-cream p-6 shadow-sm">
+                    <p className="text-sm font-semibold uppercase tracking-[0.2em] text-fairway-green">Basic handicap estimate</p>
+                    <p className="mt-3 text-4xl font-semibold text-fairway-green">{handicap !== null ? handicap.toFixed(1) : "—"}</p>
+                    <p className="mt-3 text-sm text-text-dark/75">
                         {handicap !== null
-                            ? `Based on your ${Math.min(8, eligibleRounds)} best rounds from your most recent 20.`
-                            : "Record at least 3 completed rounds with scores to calculate your handicap."}
+                            ? "A simple estimate from recent completed rounds with course rating and slope. This is not an official handicap."
+                            : "Record at least 3 completed rounds with hole scores, course rating, and slope to see an estimate. This is not an official handicap."}
                     </p>
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2">
-                    <div className="rounded-2xl border border-slate-200 p-4">
-                        <p className="text-sm font-medium text-slate-500">Rounds analyzed</p>
-                        <p className="mt-2 text-2xl font-semibold text-slate-900">{roundsWithScores}</p>
+                    <div className="rounded-2xl border border-light-sand p-4">
+                        <p className="text-sm font-medium text-text-dark/70">Rounds with hole scores</p>
+                        <p className="mt-2 text-2xl font-semibold text-fairway-green">{roundsWithScores}</p>
                     </div>
-                    <div className="rounded-2xl border border-slate-200 p-4">
-                        <p className="text-sm font-medium text-slate-500">Completed rounds</p>
-                        <p className="mt-2 text-2xl font-semibold text-slate-900">{completedRounds}</p>
+                    <div className="rounded-2xl border border-light-sand p-4">
+                        <p className="text-sm font-medium text-text-dark/70">Completed rounds</p>
+                        <p className="mt-2 text-2xl font-semibold text-fairway-green">{completedRounds}</p>
                     </div>
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2">
-                    <div className="rounded-2xl border border-slate-200 p-4">
-                        <p className="text-sm font-medium text-slate-500">3-putt percentage</p>
-                        <p className={`mt-2 text-2xl font-semibold ${threePuttTone?.textClass}`}>
+                    <div className="rounded-2xl border border-light-sand bg-white p-4">
+                        <p className="text-sm font-medium text-text-dark/70">3-putt percentage</p>
+                        <p className="mt-2 text-2xl font-semibold text-fairway-green">
                             {scoringStats.threePuttPercentage !== null ? `${scoringStats.threePuttPercentage.toFixed(1)}%` : "—"}
                         </p>
-                        <span className={`mt-2 inline-flex rounded-full border px-2.5 py-1 text-xs font-semibold ${threePuttTone?.badgeClass}`}>
-                            {threePuttTone?.label}
-                        </span>
-                        <p className="mt-2 text-sm text-slate-600">
+                        <p className="mt-2 text-sm text-text-dark/75">
                             {scoringStats.eligibleHoles > 0
                                 ? `${scoringStats.threePuttHoles} of ${scoringStats.eligibleHoles} eligible holes`
-                                : "Add hole-by-hole putts to start tracking"}
+                                : "Not enough data yet. Add hole-by-hole scores and putts."}
                         </p>
                     </div>
-                    <div className="rounded-2xl border border-slate-200 p-4">
-                        <p className="text-sm font-medium text-slate-500">Scrambling</p>
-                        <p className={`mt-2 text-2xl font-semibold ${scramblingTone?.textClass}`}>
+                    <div className="rounded-2xl border border-light-sand bg-white p-4">
+                        <p className="text-sm font-medium text-text-dark/70">Scrambling</p>
+                        <p className="mt-2 text-2xl font-semibold text-fairway-green">
                             {scoringStats.scramblingPercentage !== null ? `${scoringStats.scramblingPercentage.toFixed(1)}%` : "—"}
                         </p>
-                        <span className={`mt-2 inline-flex rounded-full border px-2.5 py-1 text-xs font-semibold ${scramblingTone?.badgeClass}`}>
-                            {scramblingTone?.label}
-                        </span>
-                        <p className="mt-2 text-sm text-slate-600">
+                        <p className="mt-2 text-sm text-text-dark/75">
                             {scoringStats.scramblingEligibleHoles > 0
                                 ? `${scoringStats.scramblingHoles} of ${scoringStats.scramblingEligibleHoles} eligible holes`
-                                : "Add scores to start tracking"}
+                                : "Add completed-hole scores to start tracking missed greens."}
                         </p>
                     </div>
-                    <div className="rounded-2xl border border-slate-200 p-4">
-                        <p className="text-sm font-medium text-slate-500">Fairways</p>
-                        <p className={`mt-2 text-2xl font-semibold ${fairwaysTone?.textClass}`}>
+                    <div className="rounded-2xl border border-light-sand bg-white p-4">
+                        <p className="text-sm font-medium text-text-dark/70">Fairways hit</p>
+                        <p className="mt-2 text-2xl font-semibold text-fairway-green">
                             {scoringStats.fairwayPercentage !== null ? `${scoringStats.fairwayPercentage.toFixed(1)}%` : "—"}
                         </p>
-                        <span className={`mt-2 inline-flex rounded-full border px-2.5 py-1 text-xs font-semibold ${fairwaysTone?.badgeClass}`}>
-                            {fairwaysTone?.label}
-                        </span>
-                        <p className="mt-2 text-sm text-slate-600">
+                        <p className="mt-2 text-sm text-text-dark/75">
                             {scoringStats.fairwayEligibleHoles > 0
                                 ? `${scoringStats.fairwaysHit} of ${scoringStats.fairwayEligibleHoles} eligible holes`
-                                : "Add scores to start tracking"}
+                                : "Not enough data yet. Add fairway outcomes on par 4s and 5s."}
                         </p>
                     </div>
-                    <div className="rounded-2xl border border-slate-200 p-4">
-                        <p className="text-sm font-medium text-slate-500">Greens in regulation</p>
-                        <p className={`mt-2 text-2xl font-semibold ${girTone?.textClass}`}>
+                    <div className="rounded-2xl border border-light-sand bg-white p-4">
+                        <p className="text-sm font-medium text-text-dark/70">Greens in regulation</p>
+                        <p className="mt-2 text-2xl font-semibold text-fairway-green">
                             {scoringStats.GIRPercentage !== null ? `${scoringStats.GIRPercentage.toFixed(1)}%` : "—"}
                         </p>
-                        <span className={`mt-2 inline-flex rounded-full border px-2.5 py-1 text-xs font-semibold ${girTone?.badgeClass}`}>
-                            {girTone?.label}
-                        </span>
-                        <p className="mt-2 text-sm text-slate-600">
+                        <p className="mt-2 text-sm text-text-dark/75">
                             {scoringStats.eligibleHoles > 0
                                 ? `${scoringStats.GIRHoles} of ${scoringStats.eligibleHoles} eligible holes`
-                                : "Add scores to start tracking"}
+                                : "Not enough data yet. Add hole-by-hole scores and putts."}
                         </p>
                     </div>
                 </div>
                 {latestRound ? (
-                    <div className="rounded-2xl border border-slate-200 p-4">
-                        <p className="text-sm font-medium text-slate-500">Latest round</p>
-                        <p className="mt-2 text-lg font-semibold text-slate-900">{latestRound.courseName}</p>
-                        <p className="text-sm text-slate-600">
+                    <div className="rounded-2xl border border-light-sand bg-white p-4">
+                        <p className="text-sm font-medium text-text-dark/70">Latest round</p>
+                        <p className="mt-2 text-lg font-semibold text-fairway-green">{latestRound.courseName}</p>
+                        <p className="text-sm text-text-dark/75">
                             {new Date(latestRound.date).toLocaleDateString("en-US", {
                                 month: "short",
                                 day: "numeric",

@@ -1,11 +1,12 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Metadata } from "next";
+import LocalDataNotice from "./components/LocalDataNotice";
 
 export const metadata: Metadata = {
-    title: "Your Digital Golf Toolkit | Chip Away Golf",
+    title: "Track Rounds, Practice, and Course Notes | Chip Away Golf",
     description:
-        "Track rounds, understand your game, and keep notes for the courses you play. Chip Away Golf is building a thoughtful digital toolkit for golfers.",
+        "Track golf rounds, notice practice patterns, and keep course notes with Chip Away Golf's local-first golf toolkit.",
     alternates: {
         canonical: "/",
     },
@@ -20,16 +21,16 @@ const toolkitFeatures = [
         linkLabel: "Start a round",
     },
     {
-        title: "Learn your tendencies",
+        title: "See your tendencies",
         status: "Available",
-        description: "Review scoring stats and practice-shot patterns to notice where your game is trending.",
+        description: "Review scoring and practice patterns as you record more rounds and shots.",
         href: "/toolkit/stats",
         linkLabel: "Explore your stats",
     },
     {
-        title: "Get to know the course",
+        title: "Keep course notes",
         status: "Available",
-        description: "Keep a yardage book with hole-by-hole notes you can return to the next time you play.",
+        description: "Save your own hole-by-hole notes and revisit them the next time you play.",
         href: "/toolkit/yardage-books",
         linkLabel: "Open yardage books",
     },
@@ -51,7 +52,7 @@ const principles = [
     },
     {
         title: "Tools that stay out of the way",
-        description: "Round, practice, and course data stays in your browser. No account or GPS tracking required.",
+        description: "Your round, practice, and course notes stay in this browser. No account or GPS tracking is required.",
     },
 ];
 
@@ -69,29 +70,31 @@ export default function HomePage() {
                             className="mb-8 rounded-lg"
                             priority
                         />
-                        <p className="mb-4 text-sm font-bold uppercase tracking-[0.18em] text-vibrant-green">Tools to play, learn, and plan</p>
+                        <p className="mb-4 text-sm font-bold uppercase tracking-[0.18em] text-vibrant-green">Rounds · practice · course notes</p>
                         <h1 className="mb-4 max-w-4xl text-center text-3xl font-bold text-fairway-green md:text-5xl">
-                            A digital golf toolkit, built one useful tool at a time.
+                            Record rounds. Notice patterns. Learn the courses you play.
                         </h1>
                         <p className="mb-5 text-lg font-semibold text-fairway-green md:text-xl">Golf is hard. Enjoy it anyway.</p>
                         <p className="mb-8 max-w-2xl text-center text-lg leading-relaxed md:text-xl">
-                            Track your rounds, understand patterns in your game, and keep the notes that make each course more familiar. We&apos;re
-                            building tools to help you bring what you learn into your next round.
+                            Keep score, record practice tendencies, and save notes for the courses you play. Start with one tool and use what helps.
                         </p>
 
-                        <div className="flex flex-col sm:flex-row gap-4">
+                        <div className="flex flex-col gap-4 sm:flex-row">
+                            <Link
+                                href="/toolkit/round/new"
+                                className="min-h-12 rounded-lg bg-fairway-green px-8 py-3 text-center font-semibold text-white transition-colors hover:bg-vibrant-green focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fairway-green"
+                            >
+                                Start a round
+                            </Link>
                             <Link
                                 href="/toolkit"
-                                className="rounded-lg bg-fairway-green px-8 py-3 text-center font-semibold text-white transition-colors hover:bg-vibrant-green"
+                                className="min-h-12 rounded-lg border-2 border-fairway-green px-8 py-3 text-center font-semibold text-fairway-green transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fairway-green"
                             >
-                                Explore the Toolkit
+                                Browse the toolkit
                             </Link>
-                            <Link
-                                href="/journal"
-                                className="rounded-lg border-2 border-fairway-green px-8 py-3 text-center font-semibold text-fairway-green transition-colors hover:bg-white"
-                            >
-                                Read the Journal
-                            </Link>
+                        </div>
+                        <div className="mt-6 w-full max-w-2xl">
+                            <LocalDataNotice />
                         </div>
                     </div>
                 </div>
@@ -100,11 +103,10 @@ export default function HomePage() {
             <section id="toolkit" className="bg-white px-6 py-18 md:py-20">
                 <div className="max-w-6xl mx-auto">
                     <div className="max-w-3xl mb-10">
-                        <p className="mb-4 text-sm font-bold uppercase tracking-[0.18em] text-vibrant-green">Your digital golf toolkit</p>
+                        <p className="mb-4 text-sm font-bold uppercase tracking-[0.18em] text-vibrant-green">Tools available today</p>
                         <h2 className="mb-5 text-3xl font-bold text-fairway-green md:text-4xl">Useful on the course, between rounds, and at practice.</h2>
                         <p className="text-lg leading-relaxed">
-                            Start with the tool you need today. Over time, these pieces are designed to work together and help you learn more about
-                            your game.
+                            Start with the tool you need today. Stats and patterns become more useful as you record rounds and practice shots.
                         </p>
                     </div>
 
@@ -156,18 +158,18 @@ export default function HomePage() {
             <section className="bg-fairway-green px-6 py-16 text-text-light">
                 <div className="max-w-5xl mx-auto grid md:grid-cols-[1fr_auto] gap-8 items-center">
                     <div>
-                        <p className="mb-4 text-sm font-bold uppercase tracking-[0.18em] text-warm-gold">Start with your next round</p>
+                        <p className="mb-4 text-sm font-bold uppercase tracking-[0.18em] text-warm-gold">Start with a round</p>
                         <h2 className="mb-4 text-3xl font-bold md:text-4xl">Build your game, one shot at a time.</h2>
                         <p className="max-w-2xl text-lg leading-relaxed">
-                            Open the toolkit to track a round, explore your stats, practice with purpose, or add notes to a course you know.
+                            Keep score, log practice shots, or save your own notes for a course you play.
                         </p>
                     </div>
 
                     <Link
-                        href="/toolkit"
+                        href="/toolkit/round/new"
                         className="rounded-lg bg-warm-gold px-8 py-3 text-center font-bold text-text-dark transition-colors hover:bg-light-sand"
                     >
-                        Open the Toolkit
+                        Start a round
                     </Link>
                 </div>
             </section>

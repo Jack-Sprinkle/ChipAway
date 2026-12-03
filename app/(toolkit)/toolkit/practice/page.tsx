@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { getActivePracticeSession, savePracticeSession } from "@/lib/db";
 import { GOLF_CLUBS } from "@/lib/types";
 import type { PracticeContact, PracticeDirection, PracticeSession } from "@/lib/types";
+import LocalDataNotice from "@/app/components/LocalDataNotice";
 
 const clubs = GOLF_CLUBS;
 const contacts: { value: PracticeContact; label: string }[] = [
@@ -103,7 +104,12 @@ export default function PracticePage() {
             <div className="mx-auto max-w-xl">
                 <Link href="/toolkit" className="font-semibold text-vibrant-green hover:underline">← Back to Toolkit</Link>
                 <h1 className="mt-4 text-4xl font-bold text-fairway-green">Practice</h1>
-                <p className="mt-2 text-text-dark">Record your shot misses as you practice. Your data stays on this device.</p>
+                <p className="mt-2 text-text-dark">
+                    Log contact, start direction, and curve as you practice. Patterns become more useful across repeated sessions.
+                </p>
+                <div className="mt-5">
+                    <LocalDataNotice />
+                </div>
 
                 {error && <p role="alert" className="mt-5 rounded-lg border border-red-200 bg-red-50 p-3 text-red-700">{error}</p>}
 

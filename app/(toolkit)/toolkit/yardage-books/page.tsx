@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { getAllYardageBooks, normalizeCourseName, saveYardageBookHoleNote } from "@/lib/db";
 import type { YardageBook } from "@/lib/types";
+import LocalDataNotice from "@/app/components/LocalDataNotice";
 
 function getBookNotes(book?: YardageBook): Record<number, string> {
     const notes: Record<number, string> = {};
@@ -155,8 +156,12 @@ export default function YardageBooksPage() {
                 <div className="mt-4">
                     <h1 className="text-4xl font-bold text-fairway-green">Yardage Books</h1>
                     <p className="mt-2 max-w-2xl text-text-dark">
-                        Keep course-specific notes for each hole. Your yardage books are saved on this device.
+                        Save your own reminders for each hole—like a preferred miss, bailout area, or sightline—and revisit them the next time you
+                        play. Course yardages are not imported.
                     </p>
+                    <div className="mt-5 max-w-2xl">
+                        <LocalDataNotice />
+                    </div>
                 </div>
 
                 {error && (

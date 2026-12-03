@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 
 type NewsletterSignupProps = {
     pageType?: string;
@@ -33,34 +34,39 @@ export default function NewsletterSignup({ pageType }: NewsletterSignupProps) {
 
     if (status === "success") {
         return (
-            <div className="mt-8 rounded-2xl border border-stone-200 bg-stone-50/80 p-4 text-sm text-stone-700">
-                <p className="text-sm font-semibold text-stone-900">You&apos;re in</p>
-                <p className="text-sm text-stone-600">Just one more step—check your inbox and click the confirmation link.</p>
-                <p className="text-sm text-stone-600">
-                    After that, I&apos;ll send the occasional journal entry, a few thoughts from the course, and updates on Chip Away Golf.
+            <div className="mt-8 rounded-2xl border border-light-sand bg-cream p-4 text-sm text-text-dark">
+                <p className="font-semibold text-fairway-green">Thanks for subscribing.</p>
+                <p className="mt-1">Check your inbox and confirm your email to receive occasional journal entries and updates on Chip Away Golf.</p>
+                <p className="mt-2">
+                    Newsletter signup is handled by Buttondown. See the{" "}
+                    <Link href="/privacy-policy" className="font-semibold text-vibrant-green underline underline-offset-2">
+                        Privacy Policy
+                    </Link>
+                    .
                 </p>
-                <p className="text-sm text-stone-600">See you on the first tee.</p>
             </div>
         );
     }
 
     return (
-        <form onSubmit={handleSubmit} className="mt-8 rounded-2xl border border-stone-200 bg-stone-50/80 p-4 shadow-sm">
+        <form onSubmit={handleSubmit} className="mt-8 rounded-2xl border border-light-sand bg-cream p-4">
             <div className="mb-3 space-y-1">
-                <p className="text-sm font-semibold text-stone-900">The Chip Away Journal</p>
+                <p className="text-sm font-semibold text-fairway-green">From the Chip Away Journal</p>
                 {pageType === "entry" ? (
                     <div>
-                        <p className="text-sm text-stone-600">Enjoyed this entry?</p>
-                        <p className="text-sm text-stone-600">
-                            Every couple of weeks I&apos;ll send a story from the course, lessons I&apos;m learning, and updates on the tools I&apos;m
-                            building.
-                        </p>
+                        <p className="text-sm text-text-dark">Enjoyed this entry?</p>
                     </div>
-                ) : (
-                    <div>
-                        <p className="text-sm text-stone-600">Looking for more? Join the Journal.</p>
-                    </div>
-                )}
+                ) : null}
+                <p className="text-sm text-text-dark">
+                    Get occasional stories from the course, lessons in progress, and updates on the tools I&apos;m building.
+                </p>
+                <p className="text-xs text-text-dark/70">
+                    Signup is handled by Buttondown.{" "}
+                    <Link href="/privacy-policy" className="font-semibold text-vibrant-green underline underline-offset-2">
+                        Privacy Policy
+                    </Link>
+                    .
+                </p>
             </div>
 
             <div className="flex flex-col gap-2 justify-between sm:flex-row">
@@ -72,18 +78,19 @@ export default function NewsletterSignup({ pageType }: NewsletterSignupProps) {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     autoComplete="on"
-                    className="w-full rounded-full border border-stone-300 bg-white px-4 py-2.5 text-sm text-stone-900 outline-none transition focus:border-stone-500"
+                    aria-label="Email address"
+                    className="min-h-12 w-full rounded-full border border-light-sand bg-white px-4 py-2.5 text-sm text-text-dark outline-none transition focus:border-vibrant-green focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fairway-green"
                 />
                 <button
                     type="submit"
                     disabled={status === "loading"}
-                    className="rounded-full bg-stone-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-stone-800 disabled:cursor-not-allowed disabled:bg-stone-400"
+                    className="min-h-12 rounded-full bg-fairway-green px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-vibrant-green focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fairway-green disabled:cursor-not-allowed disabled:bg-gray-400"
                 >
-                    {status === "loading" ? "Joining…" : "Join"}
+                    {status === "loading" ? "Subscribing…" : "Subscribe"}
                 </button>
             </div>
 
-            {status === "error" && <p className="mt-2 text-sm text-red-600">Something went wrong — try again.</p>}
+            {status === "error" && <p role="alert" className="mt-2 text-sm text-red-700">Something went wrong — try again.</p>}
         </form>
     );
 }

@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { getAllRounds, getRound, deleteRound } from "@/lib/db";
 import type { Round } from "@/lib/types";
-import { getRoundTotals } from "@/lib/utils";
+import { getRoundTotals } from "@/lib/round";
 
 export default function ScoresPage() {
     const router = useRouter();

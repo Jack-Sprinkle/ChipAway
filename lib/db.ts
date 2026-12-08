@@ -1,5 +1,5 @@
-// Imports for idb
-import { IDBPDatabase, openDB } from "idb";
+import { openDB } from "idb";
+import type { IDBPDatabase } from "idb";
 import type { PracticeSession, Round, YardageBook, YardageBookHole } from "./types";
 
 // Initialize db name, version, and store
@@ -51,9 +51,14 @@ export async function initDB(): Promise<IDBPDatabase<ChipAwayDB>> {
     return db;
 }
 
+async function getDB(): Promise<IDBPDatabase<ChipAwayDB>> {
+    return db ?? initDB();
+}
+
 export async function savePracticeSession(session: PracticeSession): Promise<string> {
     const database = await getDB();
-    return (await database.put(PRACTICE_STORE_NAME, session)) as string;
+    await database.put(PRACTICE_STORE_NAME, session);
+    return session.id;
 }
 
 export async function getPracticeSession(id: string): Promise<PracticeSession | undefined> {
@@ -154,20 +159,11 @@ export async function deleteYardageBook(courseName: string): Promise<void> {
     await database.delete(YARDAGE_BOOK_STORE_NAME, normalizeCourseName(courseName));
 }
 
-// Get database connection
-// Initializes if not already connected
-async function getDB(): Promise<IDBPDatabase<ChipAwayDB>> {
-    if (!db) {
-        await initDB();
-    }
-    return db as IDBPDatabase<ChipAwayDB>;
-}
-
 // Save a round to the database
 export async function saveRound(round: Round): Promise<string> {
     const database = await getDB();
-    const id = await database.put(STORE_NAME, round);
-    return id as string;
+    await database.put(STORE_NAME, round);
+    return round.id;
 }
 
 // Get a single round by ID

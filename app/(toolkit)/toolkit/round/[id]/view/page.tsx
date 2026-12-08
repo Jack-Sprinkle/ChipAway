@@ -4,7 +4,7 @@ import { useEffect, useState, use } from "react";
 import Link from "next/link";
 import { getRound } from "@/lib/db";
 import type { Round } from "@/lib/types";
-import { getRoundTotals } from "@/lib/utils";
+import { getRoundTotals } from "@/lib/round";
 
 export default function RoundViewPage({ params }: { params: Promise<{ id: string }> }) {
     const [round, setRound] = useState<Round | null>(null);

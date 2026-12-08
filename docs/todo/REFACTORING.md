@@ -73,7 +73,7 @@
 
 ## 7. Organize shared domain and storage code
 
-- [ ] Review `lib/utils.ts`; separate round calculations, handicap/stat calculations, and unrelated general utilities when this improves discoverability.
+- [x] Replace the catch-all `lib/utils.ts` with focused round, stats, and performance modules.
 - [ ] Move practice-stat aggregation out of the practice/stats UI if it is reused or difficult to test there.
 - [ ] Keep IndexedDB initialization, schema versioning, and object-store names centralized.
 - [ ] Split storage helpers by domain only if `lib/db.ts` becomes harder to navigate; avoid a repository abstraction that only forwards calls.

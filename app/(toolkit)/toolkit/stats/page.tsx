@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { getAllPracticeSessions, getAllRounds } from "@/lib/db";
-import { calculateHandicap, calculateScoringStats } from "@/lib/utils";
+import { calculateHandicap, calculateScoringStats } from "@/lib/stats";
 import { PracticeDirection, PracticeSession, PracticeShot, Round } from "@/lib/types";
 
 const contactOptions = ["fat", "thin", "good"] as const;

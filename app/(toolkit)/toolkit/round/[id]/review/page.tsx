@@ -4,7 +4,8 @@ import { use, useEffect, useState } from "react";
 import Link from "next/link";
 import { getRound } from "@/lib/db";
 import type { Round } from "@/lib/types";
-import { calculateScoringStats, getRoundTotals } from "@/lib/utils";
+import { calculateScoringStats } from "@/lib/stats";
+import { getRoundTotals } from "@/lib/round";
 
 export default function RoundReviewPage({ params }: { params: Promise<{ id: string }> }) {
     const { id: roundId } = use(params);

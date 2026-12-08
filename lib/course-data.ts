@@ -37,9 +37,7 @@ export interface CourseDetails extends CourseSearchResult {
 }
 
 export function getCourseDisplayName(course: CourseSearchResult): string {
-    return course.clubName === course.courseName
-        ? course.courseName
-        : `${course.clubName} - ${course.courseName}`;
+    return course.clubName === course.courseName ? course.courseName : `${course.clubName} - ${course.courseName}`;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -54,11 +52,7 @@ function isOptionalString(record: Record<string, unknown>, key: string): boolean
     return record[key] === undefined || typeof record[key] === "string";
 }
 
-function isOptionalNumber(
-    record: Record<string, unknown>,
-    key: string,
-    isValid: (value: number) => boolean,
-): boolean {
+function isOptionalNumber(record: Record<string, unknown>, key: string, isValid: (value: number) => boolean): boolean {
     return record[key] === undefined || (typeof record[key] === "number" && Number.isFinite(record[key]) && isValid(record[key]));
 }
 
@@ -89,12 +83,7 @@ function parseLocation(value: unknown): CourseLocation | undefined | null {
 
 function parseCourseIdentity(value: unknown): CourseSearchResult | null {
     if (!isRecord(value) || !isCourseId(value.id)) return null;
-    if (
-        typeof value.club_name !== "string" ||
-        !value.club_name.trim() ||
-        typeof value.course_name !== "string" ||
-        !value.course_name.trim()
-    ) {
+    if (typeof value.club_name !== "string" || !value.club_name.trim() || typeof value.course_name !== "string" || !value.course_name.trim()) {
         return null;
     }
 
@@ -200,12 +189,7 @@ export function parseCourseDetailsResponse(value: unknown): CourseDetails | null
 
 export function isCourseSearchResult(value: unknown): value is CourseSearchResult {
     if (!isRecord(value) || !isCourseId(value.id)) return false;
-    if (
-        typeof value.clubName !== "string" ||
-        !value.clubName.trim() ||
-        typeof value.courseName !== "string" ||
-        !value.courseName.trim()
-    ) {
+    if (typeof value.clubName !== "string" || !value.clubName.trim() || typeof value.courseName !== "string" || !value.courseName.trim()) {
         return false;
     }
     return value.location === undefined || parseLocation(value.location) !== null;
